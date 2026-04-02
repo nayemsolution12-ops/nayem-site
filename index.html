@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Profile</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+    text-align: center;
+}
+
+/* MATRIX BACKGROUND */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    padding: 20px;
+}
+
+/* Profile */
+.profile {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid #00ffcc;
+    box-shadow: 0 0 25px #00ffcc;
+}
+
+/* Name */
+h1 {
+    margin: 10px 0 5px;
+    font-size: 26px;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+/* Title */
+.title {
+    color: #00ffaa;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Card */
+.card {
+    background: rgba(0,255,204,0.05);
+    border: 1px solid #00ffcc;
+    margin: 15px auto;
+    padding: 15px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* Section title */
+.section-title {
+    border-bottom: 1px solid #00ffcc;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* Info */
+.info p {
+    margin: 6px 0;
+}
+
+/* Social */
+.social a {
+    display: inline-block;
+    margin: 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #00ffcc;
+    text-decoration: none;
+    color: #00ffcc;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.social a:hover {
+    background: #00ffcc;
+    color: black;
+    box-shadow: 0 0 10px #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<img src="https://d.top4top.io/p_3743jxs1g0.jpg" class="profile">
+
+<h1>Md Nayem Islam Khan</h1>
+<div class="title">Cyber Security Specialist | We Protect Islam</div>
+
+<div class="card">
+<div class="section-title">Personal Information</div>
+<div class="info">
+<p><b>Name:</b> Md Nayem Islam Khan</p>
+<p><b>DOB:</b> 11 June 2008</p>
+<p><b>Blood:</b> O+ Positive</p>
+<p><b>Status:</b> Single</p>
+<p><b>Location:</b> Bangladesh</p>
+</div>
+</div>
+
+<div class="card">
+<div class="section-title">Work</div>
+<div class="info">
+<p>Cyber Security Specialist</p>
+<p>Professional Salon & Grooming Expert</p>
+</div>
+</div>
+
+<div class="card">
+<div class="section-title">Connect With Me</div>
+<div class="social">
+<a href="https://www.facebook.com/share/1AUDJ86mPx/" target="_blank">Facebook</a>
+<a href="https://www.instagram.com/mdnayem1232026?igsh=aWN5MDdvbmlvZzV4" target="_blank">Instagram</a>
+<a href="https://x.com/MdnayemK56147" target="_blank">X</a>
+<a href="https://wa.me/qr/ZEWN7Y2VP6NVC1" target="_blank">WhatsApp</a>
+<a href="https://t.me/mdnayemislamkhan" target="_blank">Telegram</a>
+<a href="https://www.youtube.com/@MdNayemIslamKhan-w8v" target="_blank">YouTube</a>
+</div>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for (let x = 0; x < columns; x++) drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.07)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 35);
+</script>
+
+</body>
+</html>
